@@ -26,6 +26,32 @@
   const previewFilename= document.getElementById('previewFilename');
   const toast          = document.getElementById('toast');
 
+  // ── MITRE ATT&CK Tactics ─────────────────────────────────────────────────
+
+  const TACTICS = [
+    'Reconnaissance',
+    'Resource Development',
+    'Initial Access',
+    'Execution',
+    'Persistence',
+    'Privilege Escalation',
+    'Defense Evasion',
+    'Credential Access',
+    'Discovery',
+    'Lateral Movement',
+    'Collection',
+    'Command and Control',
+    'Exfiltration',
+    'Impact'
+  ];
+
+  /** Render tactic pills into #tacticsGrid from the TACTICS array. */
+  function renderTactics() {
+    tacticsGrid.innerHTML = TACTICS.map(t =>
+      `<button type="button" class="tactic-pill" data-tactic="${t}">${t}</button>`
+    ).join('');
+  }
+
   // ── State ─────────────────────────────────────────────────────────────────
 
   let lastGeneratedJson = null;   // caches the last built JSON string
@@ -304,5 +330,8 @@
 
   // Prevent accidental form submit (e.g. Enter key)
   form.addEventListener('submit', (e) => e.preventDefault());
+
+  // Render tactics pills on load
+  renderTactics();
 
 })();
