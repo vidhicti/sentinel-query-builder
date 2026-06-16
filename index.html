@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel Hunting Query Builder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ Sentinel Hunting Query Builder</h1>
+      <p class="subtitle">Generate ready-to-deploy Azure Sentinel ARM templates for threat hunting queries.</p>
+    </header>
+
+    <main>
+      <form id="queryForm" novalidate>
+
+        <div class="form-group">
+          <label for="queryName">Query Name <span class="required">*</span></label>
+          <input type="text" id="queryName" name="queryName" placeholder="e.g. DetectSuspiciousLogin" autocomplete="off" />
+          <span class="hint">No spaces — used as filename and ARM resource name.</span>
+          <span class="error-msg" id="err-queryName"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="displayName">Display Name <span class="required">*</span></label>
+          <input type="text" id="displayName" name="displayName" placeholder="e.g. Detect Suspicious Login Activity" />
+          <span class="error-msg" id="err-displayName"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description <span class="required">*</span></label>
+          <textarea id="description" name="description" rows="3" placeholder="Describe what this query detects and why it matters."></textarea>
+          <span class="error-msg" id="err-description"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="kqlQuery">KQL Query <span class="required">*</span></label>
+          <textarea id="kqlQuery" name="kqlQuery" rows="8" class="mono" placeholder="SecurityEvent&#10;| where EventID == 4625&#10;| summarize Failures = count() by Account, Computer&#10;| where Failures > 10"></textarea>
+          <span class="error-msg" id="err-kqlQuery"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="mitreTechniques">MITRE Techniques <span class="optional">(optional)</span></label>
+          <input type="text" id="mitreTechniques" name="mitreTechniques" placeholder="e.g. T1078,T1110" />
+          <span class="hint">Comma-separated technique IDs.</span>
+        </div>
+
+        <div class="form-group">
+          <label>Tactics <span class="optional">(optional)</span></label>
+          <div class="tactics-grid" id="tacticsGrid">
+            <button type="button" class="tactic-pill" data-tactic="Initial Access">Initial Access</button>
+            <button type="button" class="tactic-pill" data-tactic="Execution">Execution</button>
+            <button type="button" class="tactic-pill" data-tactic="Persistence">Persistence</button>
+            <button type="button" class="tactic-pill" data-tactic="Privilege Escalation">Privilege Escalation</button>
+            <button type="button" class="tactic-pill" data-tactic="Defense Evasion">Defense Evasion</button>
+            <button type="button" class="tactic-pill" data-tactic="Credential Access">Credential Access</button>
+            <button type="button" class="tactic-pill" data-tactic="Discovery">Discovery</button>
+            <button type="button" class="tactic-pill" data-tactic="Lateral Movement">Lateral Movement</button>
+            <button type="button" class="tactic-pill" data-tactic="Collection">Collection</button>
+            <button type="button" class="tactic-pill" data-tactic="Exfiltration">Exfiltration</button>
+            <button type="button" class="tactic-pill" data-tactic="Command and Control">Command and Control</button>
+            <button type="button" class="tactic-pill" data-tactic="Impact">Impact</button>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="button" id="btnPreview" class="btn btn-secondary">Preview JSON</button>
+          <button type="button" id="btnDownload" class="btn btn-primary">Download JSON</button>
+          <button type="button" id="btnCopy" class="btn btn-outline">Copy JSON</button>
+          <button type="button" id="btnClear" class="btn btn-ghost">Clear</button>
+        </div>
+
+      </form>
+
+      <section id="previewSection" class="preview-section hidden" aria-live="polite">
+        <div class="preview-header">
+          <h2>Preview</h2>
+          <span id="previewFilename" class="preview-filename"></span>
+        </div>
+        <pre id="jsonPreview" class="json-preview mono"></pre>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
